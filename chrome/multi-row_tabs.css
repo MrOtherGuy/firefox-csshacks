@@ -3,7 +3,6 @@ See the above repository for updates as well as full license text. */
 
 /* Makes tabs to appear on multiple lines
  * Tab reordering will not work and can't be made to work
- * You can use multi-row_tabs_window_control_patch.css to move window controls to nav-bar
  * You might want to move tabs-new-tab-button outside tabs toolbar for smoother behavior */
 
 /* SETTINGS (you need to create and set these prefs to true in about:config)
@@ -73,6 +72,18 @@ tab-split-view-wrapper {
 :root:not([customizing]) #TabsToolbar #new-tab-button,
 #tabbrowser-arrowscrollbox > spacer,
 .tabbrowser-tab::after{ display: none !important }
+
+#TabsToolbar > .titlebar-buttonbox-container,
+#TabsToolbar-customization-target > .chromeclass-toolbar-additional{
+  max-height: calc(var(--tab-margin-block) * 2 + var(--tab-min-height));
+}
+
+@media -moz-pref("userchrome.multirowtabs.window-controls-in-navbar.enabled"){
+  #toolbar-menubar[inactive="true"]{
+    & + #TabsToolbar > .titlebar-buttonbox-container{ display: none }
+    & ~ #nav-bar > .titlebar-buttonbox-container{ display: flex !important; }
+  }
+}
 
 @media -moz-pref("userchrome.multirowtabs.full-width-tabs.enabled"){
   .tabbrowser-tab[fadein]:not([pinned]){ max-width: 100vw !important; }
