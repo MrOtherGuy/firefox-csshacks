@@ -81,6 +81,7 @@ See the above repository for updates as well as full license text. */
 #sidebar-box:hover > #sidebar-panel-header,
 #sidebar-box:hover > #sidebar,
 #sidebar-box:hover > .sidebar-browser-stack > #sidebar,
+#sidebar-container:hover ~ #sidebar-box > #sidebar-panel-header,
 #sidebar-container:hover ~ #sidebar-box > .sidebar-browser-stack > #sidebar{
   min-width: var(--uc-sidebar-hover-width) !important;
   transition-delay: 0ms !important;
