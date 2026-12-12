@@ -16,7 +16,7 @@ See the above repository for updates as well as full license text. */
   width: 16px;
   height: 16px;
 }
-#appMenu-empty-profiles-button{ list-style-image: url("chrome://browser/skin/topsites.svg") }
+#appMenu-create-profile-button{ list-style-image: url("chrome://browser/skin/fxa/avatar-empty.svg") }
 #appMenu-new-tab-button2{ list-style-image: url("chrome://browser/skin/new-tab.svg") }
 #appMenu-new-window-button2{ list-style-image: url("chrome://browser/skin/window.svg") }
 #appMenu-new-private-window-button2{ list-style-image: url("chrome://browser/skin/privateBrowsing.svg") }
@@ -43,7 +43,11 @@ See the above repository for updates as well as full license text. */
 #appMenu-translate-button{ list-style-image: url("chrome://browser/skin/translations.svg") }
 #appMenu-zoom-controls::before{ background-image: url("chrome://browser/skin/fullscreen.svg") }
 /* Use account-button icon for signed in sync item */
-#appMenu-fxa-status2[fxastatus] > toolbarbutton::before{ background-image: var(--avatar-image-url) }
+#appMenu-fxa-status2[fxastatus] > toolbarbutton::before{
+  background-image: var(--avatar-image-url);
+  background-size: cover;
+  border-radius: 50%;
+}
 /* Add somewhat hacky separator to zoom controls so it looks consistent */
 #appMenu-mainView > .panel-subview-body::after{
   content: "";
