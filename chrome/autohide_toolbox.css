@@ -15,13 +15,13 @@ See the above repository for updates as well as full license text. */
 }
 
 @media  (-moz-platform: windows){
-  :root:not([lwtheme]) #navigator-toolbox{ background-color: -moz-dialog !important; }
+  :root:not([lwtheme],[mini-window]) #navigator-toolbox{ background-color: -moz-dialog !important; }
 }
 
-:root[sizemode="fullscreen"],
-:root[sizemode="fullscreen"] #navigator-toolbox{ margin-top: 0 !important; }
+:root[sizemode="fullscreen"]:not([mini-window]),
+:root[sizemode="fullscreen"]:not([mini-window]) #navigator-toolbox{ margin-top: 0 !important; }
 
-#navigator-toolbox{
+:root:not([mini-window]) #navigator-toolbox{
   --browser-area-z-index-toolbox: 3;
   position: fixed !important;
   background: inherit;
@@ -36,12 +36,12 @@ See the above repository for updates as well as full license text. */
   pointer-events: none;
   width: 100vw;
 }
-#navigator-toolbox.chrome-block{
+:root:not([mini-window]) #navigator-toolbox.chrome-block{
   margin-top: 0 !important;
   border-top-width: 0px !important;
 }
-:root[sessionrestored] toolbar #searchbar-new:popover-open,
-:root[sessionrestored] #urlbar:popover-open{
+:root[sessionrestored]:not([mini-window]) toolbar #searchbar-new:popover-open,
+:root[sessionrestored]:not([mini-window]) #urlbar:popover-open{
   pointer-events: none;
   opacity: 0;
   transition: transform 82ms linear var(--uc-autohide-toolbox-delay), opacity 0ms calc(var(--uc-autohide-toolbox-delay) + 82ms);
@@ -50,23 +50,23 @@ See the above repository for updates as well as full license text. */
 }
 /* Using :popover-open here seems weird, but before bug 2022527 Firefox used to make the :popover "always-open" as a hacky workaround for another issue.
  But now that the hack was removed, we don't want to apply these rules anymore. */
-:root:is([window-modal-open],[customizing]) toolbar #searchbar-new:popover-open,
-:root:is([window-modal-open],[customizing]) #urlbar:popover-open,
-#mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel), > #tab-group-editor > [panelopen]) ~ toolbox :is(.urlbar:popover-open,#urlbar:popover-open),
-#navigator-toolbox:is(:hover,:focus-within,[movingtab]) :is(.urlbar:popover-open,#urlbar:popover-open),
-:where(:root[sessionrestored]) #navigator-toolbox .urlbar:popover-open:is([focused],[open]),
-:where(:root[sessionrestored]) #urlbar-container > #urlbar:popover-open:is([focused],[open]){
+:root:not([mini-window]):is([window-modal-open],[customizing]) toolbar #searchbar-new:popover-open,
+:root:not([mini-window]):is([window-modal-open],[customizing]) #urlbar:popover-open,
+:root:not([mini-window]) #mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel), > #tab-group-editor > [panelopen]) ~ toolbox :is(.urlbar:popover-open,#urlbar:popover-open),
+:root:not([mini-window]) #navigator-toolbox:is(:hover,:focus-within,[movingtab]) :is(.urlbar:popover-open,#urlbar:popover-open),
+:where(:root[sessionrestored],:root:not([mini-window])) #navigator-toolbox .urlbar:popover-open:is([focused],[open]),
+:where(:root[sessionrestored],:root:not([mini-window])) #urlbar-container > #urlbar:popover-open:is([focused],[open]){
   pointer-events: auto;
   opacity: 1;
   transition-delay: 33ms;
   transform: rotateX(0deg);
 }
 
-:root[window-modal-open] #navigator-toolbox,
-#mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel), > #tab-group-editor > [panelopen]) ~ toolbox,
-#navigator-toolbox:has(#urlbar:is([open],[focus-within])),
-#navigator-toolbox:has(.urlbar:is([open],[focus-within])),
-#navigator-toolbox:is(:hover,:focus-within,[movingtab]){
+:root[window-modal-open]:not([mini-window]) #navigator-toolbox,
+:root:not([mini-window]) #mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel), > #tab-group-editor > [panelopen]) ~ toolbox,
+:root:not([mini-window]) #navigator-toolbox:has(#urlbar:is([open],[focus-within])),
+:root:not([mini-window]) #navigator-toolbox:has(.urlbar:is([open],[focus-within])),
+:root:not([mini-window]) #navigator-toolbox:is(:hover,:focus-within,[movingtab]){
   transition-delay: 33ms !important;
   transform: rotateX(0);
   opacity: 1;
@@ -75,10 +75,10 @@ See the above repository for updates as well as full license text. */
  * Unfortunately it also means that other OS native surfaces (such as context menu on macos)
  * and other always-on-top applications will trigger toolbox to show up. */
 @media -moz-pref("userchrome.autohide-toolbox.unhide-by-native-ui.enabled"){
-  :root[sizemode="maximized"]:not(:hover){
-    #navigator-toolbox:not(:-moz-window-inactive),
-    #searchbar-new:popover-open:not(:-moz-window-inactive),
-    #urlbar:popover-open:not(:-moz-window-inactive){
+  :root[sizemode="maximized"]:not(:hover,[mini-window]){
+    :root:not([mini-window]) #navigator-toolbox:not(:-moz-window-inactive),
+    :root:not([mini-window]) #searchbar-new:popover-open:not(:-moz-window-inactive),
+    :root:not([mini-window]) #urlbar:popover-open:not(:-moz-window-inactive){
       transition-delay: 33ms !important;
       transform: rotateX(0);
       opacity: 1;
@@ -86,26 +86,26 @@ See the above repository for updates as well as full license text. */
   }
 }
 
-#navigator-toolbox > *{ line-height: normal; pointer-events: auto }
+:root:not([mini-window]) #navigator-toolbox > *{ line-height: normal; pointer-events: auto }
 
 /* Don't apply transform before window has been fully created */
-:root:not([sessionrestored]) #navigator-toolbox{ transform:none !important }
+:root:not([sessionrestored],[mini-window]) #navigator-toolbox{ transform:none !important }
 
-:root[customizing] #navigator-toolbox{
+:root[customizing]:not([mini-window]) #navigator-toolbox{
   position: relative !important;
   transform: none !important;
   opacity: 1 !important;
 }
 
-#navigator-toolbox[inFullscreen] > #PersonalToolbar,
-#PersonalToolbar:is([collapsed=""],[collapsed="true"]){ display: none }
+:root:not([mini-window]) #navigator-toolbox[inFullscreen] > #PersonalToolbar,
+:root:not([mini-window]) #PersonalToolbar:is([collapsed=""],[collapsed="true"]){ display: none }
 
 /* This is a bit hacky fix for an issue that will make urlbar zero pixels tall after you enter customize mode */
-:is(#urlbar,.urlbar)[breakout][breakout-extend]:popover-open > .urlbar-input-container{
+:root:not([mini-window]) :is(#urlbar,.urlbar)[breakout][breakout-extend]:popover-open > .urlbar-input-container{
   padding-block: calc(min(4px,(var(--urlbar-container-height) - var(--urlbar-height)) / 2) + var(--urlbar-container-padding)) !important;
 }
 
 /* Uncomment the following for compatibility with tabs_on_bottom.css - this isn't well tested though */
 /*
-#navigator-toolbox{ flex-direction: column; display: flex; }
+:root:not([mini-window]) #navigator-toolbox{ flex-direction: column; display: flex; }
 */

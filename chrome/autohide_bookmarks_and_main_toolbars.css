@@ -6,7 +6,7 @@ See the above repository for updates as well as full license text. */
   --uc-bm-height: calc(20px + 2 * var(--uc-bm-padding)); /* Might need to adjust if the toolbar has other buttons */
   --uc-navbar-height: -40px; /* navbar is main toolbar. Use negative value */
   --uc-autohide-toolbar-delay: 600ms; /* The toolbar is hidden after 0.6s */
-  --uc-toolbox-browser-area-overlap: -1px;
+  --uc-toolbox-browser-area-overlap: -2px;
 }
 :root[uidensity="compact"] #navigator-toolbox{
   --uc-navbar-height: -34px;
@@ -39,10 +39,13 @@ See the above repository for updates as well as full license text. */
 #sidebar-splitter,
 #tabbrowser-tabbox{
   z-index: auto !important;
+  :root[mini-window] & {
+    z-index: revert-rule !important;
+  }
 }
 
-:root[sessionrestored] #nav-bar,
-:root[sessionrestored] #PersonalToolbar{
+:root[sessionrestored]:not([mini-window]) #nav-bar,
+:root[sessionrestored]:not([mini-window]) #PersonalToolbar{
   background-image: linear-gradient(var(--toolbar-background-color,var(--toolbar-bgcolor,transparent))), var(--lwt-additional-images,var(--toolbar-bgimage)), var(--toolbox-background-image,none)  !important;
   background-position: top,var(--lwt-background-alignment);
   background-position-y: calc(0px - var(--tab-min-height) - 2*var(--tab-margin-block,var(--tab-block-margin,0px)));
@@ -56,56 +59,59 @@ See the above repository for updates as well as full license text. */
 #OtherBookmarks,
 #PersonalToolbar > #import-button{
   padding-block: var(--uc-bm-padding) !important;
+  :root[mini-window] & {
+    z-index: revert-rule !important;
+  }
 }
-:root[sessionrestored] #PersonalToolbar{
+:root[sessionrestored]:not([mini-window]) #PersonalToolbar{
   z-index: 1;
   background-position-y: calc(0px - var(--tab-min-height) - 2*var(--tab-margin-block,var(--tab-block-margin,0px)) + var( --uc-navbar-height));
 }
 
-:root[lwtheme-image] #nav-bar,
-:root[lwtheme-image] #PersonalToolbar{
+:root[lwtheme-image]:not([mini-window]) #nav-bar,
+:root[lwtheme-image]:not([mini-window]) #PersonalToolbar{
   background-image: linear-gradient(var(--toolbar-background-color,var(--toolbar-bgcolor,transparent))),var(--lwt-header-image), var(--lwt-additional-images,var(--toolbar-bgimage)), var(--toolbox-background-image,none) !important;
 }
 
 #nav-bar[customizing],#PersonalToolbar[customizing]{ transform: none !important }
 
-#navigator-toolbox > #PersonalToolbar{
+:where(:root:not([mini-window])) #navigator-toolbox > #PersonalToolbar{
   transform-origin: 0px var(--uc-navbar-height);
   position: relative;
 }
 /* Using :popover-open here seems weird, but before bug 2022527 Firefox used to make the :popover "always-open" as a hacky workaround for another issue.
  But now that the hack was removed, we don't want to apply these rules anymore. */
-:root[sessionrestored] :is(.urlbar:popover-open,#urlbar:popover-open){
+:root[sessionrestored]:not([mini-window]) :is(.urlbar:popover-open,#urlbar:popover-open){
   opacity: 0;
   pointer-events: none;
   transition: transform 135ms linear var(--uc-autohide-toolbar-delay), opacity 0ms calc(var(--uc-autohide-toolbar-delay) + 135ms);
   transform-origin: 0px calc((var(--urlbar-container-height) - var(--urlbar-height)) / 2);
   transform: rotateX(89.5deg);
 }
-:root:is([window-modal-open],[customizing]) toolbar :is(.urlbar:popover-open,#urlbar:popover-open),
-#mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel)) ~ toolbox :is(.urlbar:popover-open,#urlbar:popover-open),
-#navigator-toolbox:is(:hover,:focus-within) :is(.urlbar:popover-open,#urlbar:popover-open),
-:where(:root[sessionrestored]) #nav-bar #searchbar-new:popover-open:is([focused],[open]),
-:where(:root[sessionrestored]) #urlbar-container > #urlbar:popover-open:is([focused],[open]){
+:root:not([mini-window]):is([window-modal-open],[customizing]) toolbar :is(.urlbar:popover-open,#urlbar:popover-open),
+:root:not([mini-window]) #mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel)) ~ toolbox :is(.urlbar:popover-open,#urlbar:popover-open),
+:root:not([mini-window]) #navigator-toolbox:is(:hover,:focus-within) :is(.urlbar:popover-open,#urlbar:popover-open),
+:where(:root[sessionrestored]:not([mini-window])) #nav-bar #searchbar-new:popover-open:is([focused],[open]),
+:where(:root[sessionrestored]:not([mini-window])) #urlbar-container > #urlbar:popover-open:is([focused],[open]){
   opacity: 1;
   pointer-events: auto;
   transition-delay: 100ms;
   transform: rotateX(0deg);
 }
 
-:root[sessionrestored]:not([customizing]) :where(#navigator-toolbox){
+:root[sessionrestored]:not([customizing],[mini-window]) :where(#navigator-toolbox){
   margin-bottom:  calc(var(--uc-toolbox-browser-area-overlap,0px) - var(--uc-bm-height) + var(--uc-navbar-height)) !important;
 }
 
 /* Make sure the bookmarks toolbar is never collapsed even if it is disabled */
-:root[sizemode="fullscreen"] #PersonalToolbar,
-#PersonalToolbar:is([collapsed=""],[collapsed="true"]){
+:root[sizemode="fullscreen"]:not([mini-window]) #PersonalToolbar,
+:root:not([mini-window]) #PersonalToolbar:is([collapsed=""],[collapsed="true"]){
   min-height: initial !important;
   max-height: initial !important;
   visibility: hidden !important
 }
-#PersonalToolbar:is([collapsed=""],[collapsed="true"]) #PlacesToolbarItems > *,
-:root[sizemode="fullscreen"] #PersonalToolbar #PlacesToolbarItems > *{
+:root:not([mini-window]) #PersonalToolbar:is([collapsed=""],[collapsed="true"]) #PlacesToolbarItems > *,
+:root[sizemode="fullscreen"]:not([mini-window]) #PersonalToolbar #PlacesToolbarItems > *{
   visibility: hidden !important;
 }
 
@@ -118,7 +124,7 @@ See the above repository for updates as well as full license text. */
 .tabbrowser-tab[selected]{ z-index: 3 !important; }
 
 /* Show toolbars when a window modal dialog is open, otherwise toolbar layout breaks after closing the dialog */
-:root[window-modal-open] :is(#nav-bar,#PersonalToolbar){
+:root[window-modal-open]:not([mini-window]) :is(#nav-bar,#PersonalToolbar){
   transition-delay: 100ms !important;
   transform: rotateX(0);
 }
@@ -127,38 +133,38 @@ See the above repository for updates as well as full license text. */
 /* Comment out or delete one of these to disable that behavior */
 
 /* Show when urlbar is focused */
-#nav-bar:focus-within + #PersonalToolbar,
-#navigator-toolbox > #nav-bar:focus-within{
+:root:not([mini-window]) #nav-bar:focus-within + #PersonalToolbar,
+:root:not([mini-window]) #navigator-toolbox > #nav-bar:focus-within{
   transition-delay: 100ms !important;
   transform: rotateX(0);
 }
 
 /* Show when cursor is over the toolbar area or when some menu panel is open */
-#mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel)) ~ #navigator-toolbox > :is(#nav-bar,#PersonalToolbar),
-#navigator-toolbox:hover > :is(#nav-bar,#PersonalToolbar){
+:root:not([mini-window]) #mainPopupSet:has(> [panelopen]:not(#ask-chat-shortcuts,#selection-shortcut-action-panel,#chat-shortcuts-options-panel,#tab-preview-panel)) ~ #navigator-toolbox > :is(#nav-bar,#PersonalToolbar),
+:root:not([mini-window]) #navigator-toolbox:hover > :is(#nav-bar,#PersonalToolbar){
   transition-delay: 100ms !important;
   transform: rotateX(0);
 }
 
 /* This makes the tab notification box show immediately below tabs, otherwise it would break the layout */
-#navigator-toolbox > div{ display: contents }
-:where(#navigator-toolbox > #TabsToolbar,#navigator-toolbox > #toolbar-menubar,#tab-notification-deck,.global-notificationbox,#notifications-toolbar){
+:root:not([mini-window]) #navigator-toolbox > div{ display: contents }
+:root:not([mini-window]) :where(#navigator-toolbox > #TabsToolbar,#navigator-toolbox > #toolbar-menubar,#tab-notification-deck,.global-notificationbox,#notifications-toolbar){
   order: -1;
 }
-:root[BookmarksToolbarOverlapsBrowser] #navigator-toolbox{
+:root[BookmarksToolbarOverlapsBrowser]:not([mini-window]) #navigator-toolbox{
   margin-bottom: calc(-1px - var(--uc-bm-height) + var(--uc-navbar-height)) !important;
   z-index: auto !important;
 }
 @media -moz-pref("browser.fullscreen.autohide"){
-  :root[sizemode="fullscreen"] #navigator-toolbox[style*="margin-top"]{
+  :root:not([mini-window])[sizemode="fullscreen"] #navigator-toolbox[style*="margin-top"]{
     margin-top: calc(1px - var(--tab-min-height) - 2 * var(--tab-margin-block,var(--tab-block-margin,0px))) !important;
   }
 }
 
 /* Set the following pref to enable compatibility with multi-row_bookmarks.css */
 @media -moz-pref("userchrome.autohide-bm-and-main-toolbars.multirow-bookmarks-compat.enabled"){
-  #navigator-toolbox{ margin-bottom: var(--uc-navbar-height) !important; }
-  #PersonalToolbar:not([customizing]){
+  :root:not([mini-window]) #navigator-toolbox{ margin-bottom: var(--uc-navbar-height) !important; }
+  :root:not([mini-window]) #PersonalToolbar:not([customizing]){
     min-height: 0 !important;
     margin-bottom: 0;
     height: 0;
