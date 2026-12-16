@@ -13,7 +13,7 @@ See the above repository for updates as well as full license text. */
 }
 :root[uidensity="touch"] #navigator-toolbox{ --uc-bm-padding: 6px }
 
-:root[chromehidden~="directories"] #navigator-toolbox{
+:root:is([chromehidden~="directories"],[taskbartab]) #navigator-toolbox{
   --uc-bm-height: 0px;
 }
 :root[chromehidden~="toolbar"] #navigator-toolbox{
@@ -46,14 +46,19 @@ See the above repository for updates as well as full license text. */
 
 :root[sessionrestored]:not([mini-window]) #nav-bar,
 :root[sessionrestored]:not([mini-window]) #PersonalToolbar{
-  background-image: linear-gradient(var(--toolbar-background-color,var(--toolbar-bgcolor,transparent))), var(--lwt-additional-images,var(--toolbar-bgimage)), var(--toolbox-background-image,none)  !important;
-  background-position: top,var(--lwt-background-alignment);
+  background-color: var(--toolbox-background-color) !important;
+  background-image: linear-gradient(var(--toolbar-background-color,var(--toolbar-bgcolor,transparent))), var(--toolbox-background-image) !important;
+  background-position: top left,var(--lwt-background-alignment);
   background-position-y: calc(0px - var(--tab-min-height) - 2*var(--tab-margin-block,var(--tab-block-margin,0px)));
-  background-repeat: repeat,var(--lwt-background-tiling);
+  /* This isn't totally right, but we set repeat-y to handle built-in "nova" themes for which repeat-y is necessary because our position-y is negative. And below we set "correct" repeating for image themes, though the selectors might not match everything it should. */
+  background-repeat: repeat, repeat-y;
   transform: rotateX(89.9deg);
   transform-origin: top;
   transition: transform 135ms linear var(--uc-autohide-toolbar-delay) !important;
   z-index: 2;
+  :root:is([builtintheme],[lwtheme-image]) &{
+    background-repeat: repeat,var(--lwt-background-tiling);
+  }
 }
 #PlacesToolbarItems > .bookmark-item,
 #OtherBookmarks,
@@ -145,7 +150,18 @@ See the above repository for updates as well as full license text. */
   transition-delay: 100ms !important;
   transform: rotateX(0);
 }
-
+:root[taskbartab] #navigator-toolbox::before{
+  content: "";
+  display: flex;
+  height: 5px;
+  position: absolute;
+  z-index: 1;
+  width: 100vw;
+}
+:root[taskbartab] #navigator-toolbox:hover > :is(#nav-bar,#PersonalToolbar){
+  transition-delay: 100ms !important;
+  transform: rotateX(0);
+}
 /* This makes the tab notification box show immediately below tabs, otherwise it would break the layout */
 :root:not([mini-window]) #navigator-toolbox > div{ display: contents }
 :root:not([mini-window]) :where(#navigator-toolbox > #TabsToolbar,#navigator-toolbox > #toolbar-menubar,#tab-notification-deck,.global-notificationbox,#notifications-toolbar){
