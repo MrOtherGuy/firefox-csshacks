@@ -60,6 +60,7 @@ hide_tabs_with_one_tab.css,hiding,tabs,toolbars
 deprecated/hide_tabs_with_one_tab_w_window_controls.css,legacy
 hide_toolbox_top_bottom_borders.css,toolbars,hiding
 hide_urlbar_first_row.css,urlbar,popup,hiding
+hide_urlbar_history_badge.css,urlbar,popup,hiding,icon
 icon_only_tabs.css,tab,icon
 iconized_content_context_menu.css,menu,icon
 iconized_main_menu.css,icon,popup,menu,proton
